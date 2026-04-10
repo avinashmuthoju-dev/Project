@@ -15,3 +15,16 @@ def upsert_profile_image(collection, uid, image_data):
         {"$set": {"uid": uid, "image": image_data}},
         upsert=True
     )
+def get_all_images():
+    collection = get_mongo_collection()
+    
+    images = {}
+
+    for doc in collection.find():
+        uid = doc.get("uid")
+        image = doc.get("image")
+
+        if uid and image:
+            images[uid] = image
+
+    return images

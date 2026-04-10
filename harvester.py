@@ -5,8 +5,8 @@ import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from database.mysql_client import get_mysql_connection, insert_user_metadata
-from database.mongo_client import get_mongo_collection, upsert_profile_image
+from backend.database.mysql_client import get_mysql_connection, insert_user_metadata
+from backend.database.mongo_client import get_mongo_collection, upsert_profile_image
 
 def run_harvester():
     try:
