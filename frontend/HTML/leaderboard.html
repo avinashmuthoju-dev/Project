@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC.ARENA — Leaderboard</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="nav-brand" href="lobby.html">TIC<span>.</span>ARENA</a>
+        <div class="nav-links">
+            <a class="nav-link inactive" href="lobby.html">Lobby</a>
+            <a class="nav-link active" href="leaderboard.html">Leaderboard</a>
+            <button class="theme-toggle" id="theme-toggle">🌙 Dark</button>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <div id="status" class="status"></div>
+        <div class="section-header">
+            <div class="section-title">Global Rankings</div>
+            <div class="count-badge" id="player-count">--- Players</div>
+        </div>
+        <div id="leaderboard-list"></div>
+    </div>
+
+    <script src="../Javascripts/leaderboard.js"></script>
+</body>
+</html>

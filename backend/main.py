@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
-import base64
+from fastapi.staticfiles import StaticFiles
 from backend.auth import authenticate_user
-
+from backend.routes import lobby_routes, game_routes, leaderboard_routes
+import os
 app = FastAPI()
 
 app.add_middleware(
@@ -22,8 +23,13 @@ def login(data: LoginRequest):
     image_data = data.image
     if "," in image_data:
         image_data = image_data.split(",")[1]
-    
     print(f"[DEBUG] Received image, length: {len(image_data)}")
-    
     result = authenticate_user(image_data)
     return result
+
+app.include_router(lobby_routes.router)
+app.include_router(game_routes.router)
+app.include_router(leaderboard_routes.router)
+
+# This must always be LAST
+app.mount("/", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "..", "frontend"), html=True), name="static")

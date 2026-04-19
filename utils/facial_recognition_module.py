@@ -57,6 +57,7 @@ def build_encodings_cache(db_images_dict):
         enc = get_face_encoding(img_data)
         if enc is not None:
             cache[uid] = enc
+    
     print(f"Encodings cache built: {len(cache)}/{len(db_images_dict)} records encoded.")
     return cache
 

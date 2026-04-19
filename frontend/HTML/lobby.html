@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC.ARENA — Lobby</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="nav-brand" href="lobby.html">TIC<span>.</span>ARENA</a>
+        <div class="nav-links">
+            <a class="nav-link active" href="lobby.html">Lobby</a>
+            <a class="nav-link inactive" href="leaderboard.html">Leaderboard</a>
+            <button class="theme-toggle" id="theme-toggle">🌙 Dark</button>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <div class="welcome-text">Welcome back, <span id="welcome-uid"></span></div>
+        <div id="status" class="status"></div>
+
+        <div class="section-header">
+            <div class="section-title">Online Players</div>
+            <div class="count-badge green" id="online-count">0 Online</div>
+        </div>
+
+        <div id="users-list"></div>
+    </div>
+
+    <!-- Challenge incoming overlay -->
+    <div class="overlay" id="challenge-overlay">
+        <div class="overlay-box">
+            <h3>Incoming Challenge</h3>
+            <div class="challenger-id" id="challenger-uid"></div>
+            <p>wants to challenge you to a match</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="accept-btn">Accept</button>
+                <button class="btn btn-danger" id="decline-btn">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Javascripts/lobby.js"></script>
+</body>
+</html>

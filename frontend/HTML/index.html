@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC.ARENA — Login</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-left">
+            <div class="login-brand">TIC.ARENA</div>
+            <div class="login-title">Biometric<br>Login</div>
+            <div class="login-subtitle">Authenticate using your webcam — no passwords needed</div>
+
+            <div id="status" class="status"></div>
+
+            <div class="webcam-box">
+                <div class="rec-indicator" id="rec-indicator" style="display:none;"></div>
+                <div class="webcam-placeholder" id="webcam-placeholder">
+                    <div class="cam-icon"><div class="cam-dot"></div></div>
+                    <div class="cam-label">Camera will appear here</div>
+                </div>
+                <video id="webcam" autoplay playsinline style="display:none;"></video>
+            </div>
+
+            <canvas id="frameCapture" class="hidden-canvas"></canvas>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" id="captureBtn" disabled>Capture &amp; Login</button>
+                <button class="btn btn-secondary" id="stopBtn" disabled>Stop</button>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <!-- Place your gaming poster image here -->
+            <img src="../assets/tictactoe.png" alt="TIC TAC TOE">
+            <!-- <div class="login-right-placeholder">
+                <!-- Fallback if no image -->
+            </div> -->
+        </div>
+    </div>
+
+    <!-- Welcome overlay after successful login -->
+    <div class="welcome-overlay" id="welcome-overlay">
+        <h2>Welcome Back</h2>
+        <div class="uid-display" id="welcome-uid"></div>
+        <p>Redirecting to lobby...</p>
+        <div class="welcome-spinner"></div>
+    </div>
+
+    <script src="../Javascripts/script.js"></script>
+</body>
+</html>

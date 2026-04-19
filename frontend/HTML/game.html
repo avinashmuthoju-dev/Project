@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIC.ARENA — Game</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="nav-brand" href="lobby.html">TIC<span>.</span>ARENA</a>
+        <div class="nav-links">
+            <a class="nav-link inactive" href="lobby.html">Lobby</a>
+            <a class="nav-link inactive" href="leaderboard.html">Leaderboard</a>
+            <button class="theme-toggle" id="theme-toggle">🌙 Dark</button>
+        </div>
+    </nav>
+
+    <div class="game-content">
+        <div class="players-bar">
+            <div class="player-box" id="player-x-box">
+                <div class="player-symbol x">X</div>
+                <div class="player-uid-label" id="player-x-uid">---</div>
+            </div>
+            <div class="turn-indicator" id="turn-indicator">...</div>
+            <div class="player-box" id="player-o-box">
+                <div class="player-symbol o">O</div>
+                <div class="player-uid-label" id="player-o-uid">---</div>
+            </div>
+        </div>
+
+        <div class="board" id="board"></div>
+    </div>
+
+    <!-- Result dialog -->
+    <div class="result-overlay" id="result-overlay">
+        <div class="result-box">
+            <div class="result-icon" id="result-icon"></div>
+            <div class="result-title" id="result-title"></div>
+            <div class="result-message" id="result-message"></div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="rematch-btn">Rematch</button>
+                <button class="btn btn-secondary" id="leaderboard-btn">Leaderboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Javascripts/game.js"></script>
+</body>
+</html>
