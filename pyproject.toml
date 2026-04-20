@@ -15,7 +15,7 @@ dependencies = [
     "python-dotenv>=1.2.2",
     "requests>=2.33.1",
     "setuptools<71.0",
-    "uvicorn>=0.44.0",
+    "uvicorn[standard]>=0.44.0",
 ]
 
 [tool.uv.sources]

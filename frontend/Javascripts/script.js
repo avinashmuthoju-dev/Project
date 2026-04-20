@@ -58,10 +58,14 @@ async function sendToBackend(base64Image){
         const data=await response.json();
         if(response.ok&&data.status==='success'){
             showStatus('Authentication successful!','success');
-            welcomeUid.textContent=data.uid;
+            // Store uid and name in localStorage
+            localStorage.setItem('uid', data.uid);
+            localStorage.setItem('name', data.name);
+            // Show welcome with name
+            welcomeUid.textContent=data.name;
             welcomeOverlay.classList.add('active');
             setTimeout(()=>{
-                window.location.href=`lobby.html?uid=${data.uid}`;
+                window.location.href='lobby.html';
             },2000);
         }else{
             showStatus('Authentication failed. Please try again.','error');
