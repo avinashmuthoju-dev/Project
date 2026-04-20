@@ -13,22 +13,20 @@
             <a class="nav-link active" href="lobby.html">Lobby</a>
             <a class="nav-link inactive" href="leaderboard.html">Leaderboard</a>
             <button class="theme-toggle" id="theme-toggle">🌙 Dark</button>
+            <button class="btn btn-danger logout-btn" id="logout-btn">Logout</button>
         </div>
     </nav>
 
     <div class="page-content">
         <div class="welcome-text">Welcome back, <span id="welcome-uid"></span></div>
         <div id="status" class="status"></div>
-
         <div class="section-header">
             <div class="section-title">Online Players</div>
             <div class="count-badge green" id="online-count">0 Online</div>
         </div>
-
         <div id="users-list"></div>
     </div>
 
-    <!-- Challenge incoming overlay -->
     <div class="overlay" id="challenge-overlay">
         <div class="overlay-box">
             <h3>Incoming Challenge</h3>

@@ -3,8 +3,10 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from backend.auth import authenticate_user
+from backend.database.mysql_client import set_offline
 from backend.routes import lobby_routes, game_routes, leaderboard_routes
 import os
+
 app = FastAPI()
 
 app.add_middleware(
@@ -18,6 +20,9 @@ app.add_middleware(
 class LoginRequest(BaseModel):
     image: str
 
+class LogoutRequest(BaseModel):
+    uid: str
+
 @app.post("/login")
 def login(data: LoginRequest):
     image_data = data.image
@@ -26,6 +31,11 @@ def login(data: LoginRequest):
     print(f"[DEBUG] Received image, length: {len(image_data)}")
     result = authenticate_user(image_data)
     return result
+
+@app.post("/logout")
+def logout(data: LogoutRequest):
+    set_offline(data.uid)
+    return {"status": "success", "message": "Logged out successfully"}
 
 app.include_router(lobby_routes.router)
 app.include_router(game_routes.router)

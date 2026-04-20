@@ -1,6 +1,8 @@
+// room from URL, uid from localStorage
 const params = new URLSearchParams(window.location.search);
 const room = params.get('room');
-const uid = params.get('uid');
+const uid = localStorage.getItem('uid');
+const name = localStorage.getItem('name');
 if (!room || !uid) window.location.href = 'lobby.html';
 
 const savedTheme = localStorage.getItem('theme') || 'dark';
@@ -61,8 +63,9 @@ ws.onmessage = (event) => {
     if (data.type === 'init') {
         symbol = data.symbol;
         players = data.players || [];
-        document.getElementById('player-x-uid').textContent = players[0] || 'Player X';
-        document.getElementById('player-o-uid').textContent = players[1] || 'Player O';
+        // Show "You" for self, uid for opponent
+        document.getElementById('player-x-uid').textContent = players[0] === uid ? `${name} (You)` : players[0];
+        document.getElementById('player-o-uid').textContent = players[1] === uid ? `${name} (You)` : players[1];
         renderBoard(data.board, data.turn);
     }
 
@@ -79,7 +82,6 @@ ws.onmessage = (event) => {
         showDisconnectResult();
     }
 
-    // Opponent clicked Rematch — show them the dialog too
     if (data.type === 'rematch_request') {
         resultOverlay.classList.add('active');
         resultIcon.textContent = '⚡';
@@ -117,25 +119,23 @@ ws.onmessage = (event) => {
 
     if (data.type === 'rematch_start') {
         clearCountdown();
-        window.location.href = `game.html?room=${data.room_id}&uid=${uid}`;
+        // uid from localStorage — only room_id in URL
+        window.location.href = `game.html?room=${data.room_id}`;
     }
 };
 
 function renderBoard(board, turn) {
     const cells = boardDiv.children;
     myTurn = (turn === uid);
-
     if (!gameEnded) {
         turnIndicator.textContent = myTurn ? 'Your Turn' : "Opponent's Turn";
     }
-
     const xBox = document.getElementById('player-x-box');
     const oBox = document.getElementById('player-o-box');
     xBox.classList.remove('your-turn');
     oBox.classList.remove('your-turn');
     if (myTurn && symbol === 'X') xBox.classList.add('your-turn');
     if (myTurn && symbol === 'O') oBox.classList.add('your-turn');
-
     for (let i = 0; i < 9; i++) {
         cells[i].textContent = board[i];
         cells[i].className = 'cell';
@@ -150,7 +150,6 @@ function showResult(result) {
     rematchBtn.disabled = false;
     rematchBtn.style.display = 'inline-block';
     leaderboardBtn.textContent = 'Leaderboard';
-
     if (result === 'draw') {
         resultIcon.textContent = '🤝';
         resultTitle.className = 'result-title draw';
@@ -217,6 +216,37 @@ leaderboardBtn.onclick = () => {
     setTimeout(() => { window.location.href = 'leaderboard.html'; }, 300);
 };
 
+// Logout — instant, no confirmation
+async function logout() {
+    try {
+        await fetch('http://127.0.0.1:8000/logout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ uid })
+        });
+    } catch (e) {}
+
+    localStorage.removeItem('uid');
+    localStorage.removeItem('name');
+
+    // Show on result overlay
+    resultOverlay.classList.add('active');
+    resultIcon.textContent = '👋';
+    resultTitle.className = 'result-title';
+    resultTitle.textContent = 'Logged out successfully.';
+    resultMessage.textContent = 'Redirecting to login...';
+    rematchBtn.style.display = 'none';
+    leaderboardBtn.style.display = 'none';
+
+    setTimeout(() => {
+        window.location.href = 'index.html';
+    }, 1500);
+}
+
+document.getElementById('logout-btn').addEventListener('click', logout);
+
+// beforeunload — ONLY set offline in MySQL, never clear localStorage
 window.addEventListener('beforeunload', () => {
     clearCountdown();
+    navigator.sendBeacon('http://127.0.0.1:8000/logout', JSON.stringify({ uid }));
 });
